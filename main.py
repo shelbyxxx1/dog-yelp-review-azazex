@@ -1,3 +1,5 @@
+"""Write a dog's review of Dan as a cheese-filled squeaky toy foiled by clogs."""
+
 import os
 from pathlib import Path
 
@@ -8,6 +10,11 @@ def main():
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "entry.txt"
     output_path.write_text(line + "\n", encoding="utf-8", newline="\n")
+    written = output_path.read_text(encoding="utf-8")
+    assert written == line + "\n"
+    assert written.splitlines() == [line]
+    assert 1 <= len(written) <= 199
+    assert written.strip()
 
 
 if __name__ == "__main__":
