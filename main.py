@@ -1,0 +1,14 @@
+import os
+from pathlib import Path
+
+
+def main():
+    line = "★★★★☆ Living with Dan: squeaky toy with cheese inside. Paw on his bare foot at the red grater: squeak, cheese. One star off for the kitchen clogs."
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / "entry.txt"
+    output_path.write_text(line + "\n", encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    main()
